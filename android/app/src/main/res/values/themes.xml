@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.SwitchBuddy" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#FF4554</item>
+        <item name="colorSecondary">#00B8D4</item>
+        <item name="android:statusBarColor">#F0F7FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
