@@ -22,20 +22,16 @@ jobs:
       - name: Accept Android SDK Licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
-      - name: Grant execute permission for gradlew
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-          elif [ -f "./android/gradlew" ]; then
-            chmod +x ./android/gradlew
-          fi
-
       - name: Build Debug APK
         run: |
           if [ -f "./gradlew" ]; then
-            ./gradlew assembleDebug
+            chmod +x ./gradlew && ./gradlew assembleDebug
           elif [ -f "./android/gradlew" ]; then
-            cd android && ./gradlew assembleDebug
+            chmod +x ./android/gradlew && cd android && ./gradlew assembleDebug
+          elif [ -f "./android/build.gradle.kts" ] || [ -f "./android/build.gradle" ]; then
+            cd android && gradle assembleDebug
+          else
+            gradle assembleDebug
           fi
 
       - name: Upload APK Artifact
@@ -43,3 +39,4 @@ jobs:
         with:
           name: SwitchBuddy-arm64-debug-apk
           path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error
